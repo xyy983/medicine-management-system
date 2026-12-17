@@ -1,7 +1,7 @@
 ﻿param(
     [int]$Port = 5173,
-    [ValidateSet("ssh", "cloudflare")]
-    [string]$Provider = "ssh"
+    [ValidateSet("auto", "cpolar", "cloudflare", "ssh")]
+    [string]$Provider = "auto"
 )
 
 $ErrorActionPreference = "Stop"
@@ -11,6 +11,19 @@ function Get-ListeningPid {
     param([int]$CheckPort)
     $conn = Get-NetTCPConnection -LocalPort $CheckPort -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($conn) { return [int]$conn.OwningProcess }
+    return $null
+}
+
+function Find-CpolarExe {
+    $cmd = Get-Command cpolar -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    foreach ($p in @(
+        "$env:ProgramFiles\cpolar\cpolar.exe",
+        "${env:ProgramFiles(x86)}\cpolar\cpolar.exe",
+        "C:\cpolar\cpolar.exe"
+    )) {
+        if (Test-Path $p) { return $p }
+    }
     return $null
 }
 
@@ -27,45 +40,64 @@ if (-not $hasBackend -or -not $hasFrontend) {
     }
 }
 
-Write-Host ""
-Write-Host "============================================================" -ForegroundColor Green
-Write-Host " 正在创建免费公网 HTTPS 演示隧道 -> http://localhost:$Port" -ForegroundColor Green
-Write-Host " 稍后下方出现 https://xxxx.lhr.life 链接或二维码后：" -ForegroundColor White
-Write-Host " 直接复制链接发给组员，手机/电脑浏览器均可打开！（保持此窗口不关）" -ForegroundColor White
-Write-Host " 演示账号: admin / pharmacist / cashier (密码均 123456)" -ForegroundColor Gray
-Write-Host " 按 Ctrl+C 即可随时关闭公网访问" -ForegroundColor Gray
-Write-Host "============================================================" -ForegroundColor Green
-Write-Host ""
+$cpolarExe = Find-CpolarExe
+if ($Provider -eq "auto") {
+    if ($cpolarExe) {
+        $Provider = "cpolar"
+    } else {
+        $Provider = "cloudflare"
+    }
+}
+
+if ($Provider -eq "cpolar") {
+    if (-not $cpolarExe) {
+        Write-Host "[提示] 未检测到 cpolar，请先到官网 https://www.cpolar.com 下载安装 Windows 版。" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host ""
+    Write-Host "============================================================" -ForegroundColor Green
+    Write-Host " 正在启动国内直连公网隧道 (cpolar) -> http://localhost:$Port" -ForegroundColor Green
+    Write-Host " 复制下方 Forwarding 里的 https://xxxx.cpolar.top 发给组员即可" -ForegroundColor White
+    Write-Host " 组员无需代理，手机/电脑/校园网直连秒开！（保持此窗口不关）" -ForegroundColor White
+    Write-Host " 演示账号: admin / pharmacist / cashier (密码均 123456)" -ForegroundColor Gray
+    Write-Host " 按 Ctrl+C 即可随时关闭公网访问" -ForegroundColor Gray
+    Write-Host "============================================================" -ForegroundColor Green
+    Write-Host ""
+    & $cpolarExe http $Port
+    exit $LASTEXITCODE
+}
 
 if ($Provider -eq "ssh") {
     $sshCmd = Get-Command ssh -ErrorAction SilentlyContinue
     if (-not $sshCmd) {
-        Write-Host "[错误] 未找到 Windows 自带 ssh.exe，可改用: .\share-public.ps1 -Provider cloudflare" -ForegroundColor Red
+        Write-Host "[错误] 未找到 Windows 自带 ssh.exe。" -ForegroundColor Red
         exit 1
     }
-    # 通过 localhost.run 免费 SSH 隧道映射公网 HTTPS（免注册、不依赖 HTTP 代理、自动输出访问链接与二维码）
     & $sshCmd.Source -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -R "80:localhost:$Port" nokey@localhost.run
     exit $LASTEXITCODE
 }
 
-# 备选：Cloudflare Quick Tunnel（自动适配本机系统代理 + HTTP2）
+# Cloudflare Quick Tunnel
 $cfCmd = Get-Command cloudflared -ErrorAction SilentlyContinue
-$cfExe = if ($cfCmd) { $cfCmd.Source } else { "$env:ProgramFiles\cloudflared\cloudflared.exe" }
-if (-not (Test-Path $cfExe)) {
-    Write-Host "[错误] 未找到 cloudflared，请先安装或使用默认 SSH 模式。" -ForegroundColor Red
+$cfExe = if ($cfCmd) { $cfCmd.Source } else { $null }
+if (-not $cfExe) {
+    foreach ($p in @(
+        "$env:ProgramFiles\cloudflared\cloudflared.exe",
+        "${env:ProgramFiles(x86)}\cloudflared\cloudflared.exe"
+    )) {
+        if (Test-Path $p) { $cfExe = $p; break }
+    }
+}
+if (-not $cfExe) {
+    Write-Host "[错误] 未找到 cloudflared，也未安装 cpolar。" -ForegroundColor Red
     exit 1
 }
 
-try {
-    $ieProxy = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
-    if ($ieProxy -and $ieProxy.ProxyEnable -eq 1 -and $ieProxy.ProxyServer) {
-        $proxyAddr = $ieProxy.ProxyServer.Trim()
-        if ($proxyAddr -notmatch '^https?://') { $proxyAddr = "http://$proxyAddr" }
-        $env:HTTPS_PROXY = $proxyAddr
-        $env:HTTP_PROXY = $proxyAddr
-        $env:NO_PROXY = "localhost,127.0.0.1"
-        Write-Host "[Medicine] 已自动适配本机系统代理: $proxyAddr" -ForegroundColor Cyan
-    }
-} catch {}
+Write-Host ""
+Write-Host "============================================================" -ForegroundColor Green
+Write-Host " 正在启动公网隧道 (Cloudflare) -> http://localhost:$Port" -ForegroundColor Green
+Write-Host " 提示：如需国内免代理极速访问，建议安装 cpolar 后重新双击本脚本" -ForegroundColor Yellow
+Write-Host "============================================================" -ForegroundColor Green
+Write-Host ""
 
 & $cfExe tunnel --protocol http2 --url "http://localhost:$Port"
