@@ -25,7 +25,8 @@ function Stop-DevServices {
     $stoppedAny = $false
     foreach ($item in @(
         @{ Name = "后端 (8080)"; Port = 8080 },
-        @{ Name = "前端 (5173)"; Port = 5173 }
+        @{ Name = "前端开发服 (5173)"; Port = 5173 },
+        @{ Name = "Caddy 极速静态服 (5174)"; Port = 5174 }
     )) {
         $procId = Get-ListeningPid -Port $item.Port
         if ($procId) {
