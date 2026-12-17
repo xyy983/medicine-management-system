@@ -18,6 +18,7 @@ function Find-CpolarExe {
     $cmd = Get-Command cpolar -ErrorAction SilentlyContinue
     if ($cmd) { return $cmd.Source }
     foreach ($p in @(
+        "D:\AI_project\cpolar\cpolar.exe",
         "$env:ProgramFiles\cpolar\cpolar.exe",
         "${env:ProgramFiles(x86)}\cpolar\cpolar.exe",
         "C:\cpolar\cpolar.exe"
@@ -63,7 +64,7 @@ if ($Provider -eq "cpolar") {
     Write-Host " 按 Ctrl+C 即可随时关闭公网访问" -ForegroundColor Gray
     Write-Host "============================================================" -ForegroundColor Green
     Write-Host ""
-    & $cpolarExe http $Port
+    & $cpolarExe http -region=cn_top $Port
     exit $LASTEXITCODE
 }
 
