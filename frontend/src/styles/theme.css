@@ -1,0 +1,245 @@
+/* ==========================================================================
+   医药管理系统基础主题样式（清爽医疗工作台）
+   无全屏模糊、无动画壁纸、无鼠标追光，优先保证高对比度与流畅性能
+   ========================================================================== */
+
+:root {
+  --brand-primary: #346b67;
+  --brand-primary-hover: #295854;
+  --brand-primary-soft: #f2f7f6;
+  --brand-primary-border: #c5dad7;
+
+  --surface-canvas: #f5f7f8;
+  --surface-card: #ffffff;
+  --surface-subtle: #f8fafb;
+
+  --ink-primary: #111827;
+  --ink-regular: #334155;
+  --ink-muted: #556274;
+
+  --border-color: #e2e8ee;
+  --border-light: #edf1f5;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 41, 59, 0.035);
+  --shadow-md: 0 4px 12px rgba(30, 41, 59, 0.055);
+
+  /* Element Plus 变量覆盖（低饱和医疗青灰） */
+  --el-color-primary: #346b67;
+  --el-color-primary-light-3: #5a8c88;
+  --el-color-primary-light-5: #84adaa;
+  --el-color-primary-light-7: #b3cecc;
+  --el-color-primary-light-8: #cde0de;
+  --el-color-primary-light-9: #f2f7f6;
+  --el-color-primary-dark-2: #285652;
+
+  --el-color-success: #357a5b;
+  --el-color-warning: #b87a28;
+  --el-color-danger: #c04848;
+  --el-color-info: #6e7f91;
+
+  --el-text-color-primary: #111827;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #556274;
+  --el-text-color-placeholder: #7c8999;
+
+  --el-border-color: #dbe2e8;
+  --el-border-color-light: #e5ebf0;
+  --el-border-color-lighter: #edf1f5;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'PingFang SC', 'Inter', 'Noto Sans SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--el-font-family);
+  color: var(--ink-primary);
+  background: var(--surface-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Element Plus 简洁实底风格覆盖
+   ========================================================================== */
+
+.el-card {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+  overflow: hidden;
+}
+
+.el-card.is-hover-shadow:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--border-light) !important;
+  padding: 14px 18px !important;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  background: #ffffff;
+}
+
+.el-card__body {
+  padding: 16px 18px !important;
+}
+
+/* Tables */
+.el-table {
+  --el-table-bg-color: #ffffff !important;
+  --el-table-tr-bg-color: #ffffff !important;
+  --el-table-header-bg-color: #f8fafc !important;
+  --el-table-row-hover-bg-color: #f2f7f6 !important;
+  --el-table-border-color: var(--border-light) !important;
+  --el-table-header-text-color: #475569 !important;
+  --el-table-text-color: #0f172a !important;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 10px 0 !important;
+}
+
+.el-table td.el-table__cell {
+  padding: 10px 0 !important;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafbfc !important;
+}
+
+/* Buttons */
+.el-button {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+}
+
+/* Inputs & Selects */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Tags */
+.el-tag {
+  border-radius: 8px !important;
+  font-weight: 500;
+}
+
+/* Dialogs & Overlays */
+.el-overlay {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+.el-dialog,
+.el-message-box {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14) !important;
+  padding: 20px 22px !important;
+}
+
+.el-dialog__header {
+  padding-bottom: 12px !important;
+  margin-right: 0 !important;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  color: var(--ink-primary) !important;
+}
+
+.el-dialog__footer {
+  padding-top: 12px !important;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Poppers */
+.el-popper.is-light {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Shared Toolbar & Medicine Thumbnail */
+.glass-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.glass-toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.glass-toolbar-sub {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}

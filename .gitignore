@@ -1,0 +1,22 @@
+# Java / Maven / IDEA
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.idea/
+backend/.idea/
+*.log
+
+# Node / Vite / VSCode
+frontend/node_modules/
+frontend/dist/
+frontend/.vscode/
+.vscode/
+npm-debug.log*
+
+# OS & Agent local files
+.DS_Store
+Thumbs.db
+.agent/
