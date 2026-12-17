@@ -2,6 +2,15 @@
 
 本项目为《软件工程课程设计》“医药管理系统”完整前后端分离实现，面向小型药店 / 社区药房日常进销存与效期预警场景。
 
+- **GitHub 仓库**：https://github.com/xyy983/medicine-management-system
+- **组员获取源码方式**：
+  - **方式一（有 Git）**：
+    ```bash
+    git clone https://github.com/xyy983/medicine-management-system.git
+    ```
+  - **方式二（没装 Git 的零基础成员）**：打开上方仓库页面 → 点击绿色 **`<> Code`** 按钮 → 点击 **`Download ZIP`** 下载并解压即可。
+  - **只看答辩资料**：直接打开 `docs/` 文件夹，按自己的编号查看 `1-成员A` ～ `4-成员D` 以及 `0-全项目文件中文对照地图(小白必看).md`。
+
 ## 一、目录结构
 - `sql/init.sql`：MySQL 数据库建表脚本与初始化演示数据
 - `backend/`：Spring Boot 3 + MyBatis-Plus 后端服务（默认端口 `8080`）
